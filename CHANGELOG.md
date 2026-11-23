@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- Dependabot's NuGet update checks no longer fail trying to reach Thunderstore.
+
 ## 0.1.0
 
 - First release. Videos from packs' `mortar/tv` folder (TVLoader's still read), MP4 or WebM, played like one channel so everyone sees the same moment.
