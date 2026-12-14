@@ -35,7 +35,7 @@ types, so tests reach the code through other classes, with `InternalsVisibleTo` 
 
 ## Publishing
 
-Pushing a `vX.Y.Z` tag publishes from CI with the `THUNDERSTORE_API_TOKEN` secret, once the build passes. To publish from your own computer,
+`rgit release vX.Y.Z` dates the changelog, gates, pushes and tags; the pushed tag publishes from CI with the `THUNDERSTORE_API_TOKEN` secret, once the build passes. To publish from your own computer,
 create a service account token for the team on Thunderstore (Settings, Teams, Service Accounts) and store it once.
 Mortar's Develop tab stores it in the same place when you upload from there. The Flatpak build of Mortar does that only
 when it can use your system keyring; otherwise it keeps the token inside its sandbox, where this build can't read it,
