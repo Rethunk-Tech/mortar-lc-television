@@ -1,0 +1,1 @@
+inert = ["CHANGELOG.md", "DEVELOPING.md", "LICENSE", "docs/**"]
