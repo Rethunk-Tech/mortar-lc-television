@@ -13,7 +13,6 @@ on:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
-
 permissions: {}
 
 jobs:
@@ -75,3 +74,19 @@ jobs:
         uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:
           category: /language:${{ matrix.language }}
+
+  # One job for branch protection to require: a matrix leg that never ran (the private-repo skip included) must not read as passing.
+  all-checks:
+    if: always()
+    needs: [analyze]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail unless the analysis succeeded or was skipped
+        env:
+          RESULT: ${{ needs.analyze.result }}
+        run: |
+          case "$RESULT" in
+            success | skipped) ;;
+            *) echo "analyze=$RESULT" >&2; exit 1 ;;
+          esac
